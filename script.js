@@ -3,7 +3,7 @@
 // ========================================================
 const HER_NAME = "MY BUBBLES🤏";
 const COUNTDOWN_TITLE = "Counting down to your birthday with you ♡";
-const SPECIAL_DATE = "2026-12-25T00:00:00+02:00"; // Egypt Time (UTC+2)
+const SPECIAL_DATE = "2026-12-25T16:00:00+02:00"; // 4:00 PM Egypt Time (UTC+2)
 const PREVIEW_KEY = "bishoy"; // Use ?preview=bishoy to bypass the lock anytime
 
 // Personalize these questions with real memories and inside jokes.
