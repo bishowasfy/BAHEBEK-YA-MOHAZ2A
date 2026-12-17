@@ -3,8 +3,7 @@
 // ========================================================
 const HER_NAME = "MY BUBBLES🤏";
 const COUNTDOWN_TITLE = "Counting down to another year and another celebration with you ♡";
-const SPECIAL_DATE = "2027-12-25T12:00:00+02:00"; // 4:00 PM Egypt Time (UTC+2)
-const PREVIEW_KEY = "bishoy"; // Use ?preview=bishoy to bypass the lock anytime
+const SPECIAL_DATE = "2027-12-25T00:00:00+02:00"; // 12:00 AM (Midnight) Egypt Time (UTC+2)
 
 // Personalize these questions with real memories and inside jokes.
 // "correct" must match one of the answers exactly.
@@ -79,20 +78,9 @@ document.getElementById("nextQuestion").addEventListener("click", () => {
 renderQuestion();
 
 // ========================================================
-// UNIFIED COUNTDOWN & LOCKDOWN LOGIC (EGYPT TIME UTC+2)
+// INNER SITE COUNTDOWN (DEC 25, 2027 - 12:00 AM EGYPT TIME)
 // ========================================================
 const target = new Date(SPECIAL_DATE).getTime();
-const lockScreen = document.getElementById("lockdown-screen");
-const urlParams = new URLSearchParams(window.location.search);
-const isPreview = urlParams.get("preview") === PREVIEW_KEY;
-
-if (lockScreen) {
-  if (isPreview) {
-    lockScreen.style.display = "none";
-  } else {
-    document.body.style.overflow = "hidden";
-  }
-}
 
 function updateCountdown() {
   const distance = target - Date.now();
@@ -104,15 +92,8 @@ function updateCountdown() {
   if (distance <= 0) {
     ["days", "hours", "minutes", "seconds"].forEach(id => {
       document.getElementById(id).textContent = "0";
-      const lockEl = document.getElementById(`lock-${id}`);
-      if (lockEl) lockEl.textContent = "0";
     });
     document.getElementById("countdownLabel").textContent = "Our special day is here! ♡";
-
-    if (lockScreen && !isPreview) {
-      lockScreen.style.display = "none";
-      document.body.style.overflow = "auto";
-    }
     return;
   }
 
@@ -121,19 +102,10 @@ function updateCountdown() {
   const m = Math.floor((distance % 3600000) / 60000);
   const s = Math.floor((distance % 60000) / 1000);
 
-  // Update main page countdown
   document.getElementById("days").textContent = d;
   document.getElementById("hours").textContent = h;
   document.getElementById("minutes").textContent = m;
   document.getElementById("seconds").textContent = s;
-
-  // Update lockdown screen countdown
-  if (lockScreen && !isPreview) {
-    document.getElementById("lock-days").textContent = d;
-    document.getElementById("lock-hours").textContent = h;
-    document.getElementById("lock-minutes").textContent = m;
-    document.getElementById("lock-seconds").textContent = s;
-  }
 }
 
 updateCountdown();
