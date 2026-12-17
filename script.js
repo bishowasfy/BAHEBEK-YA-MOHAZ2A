@@ -2,7 +2,7 @@
 // LOLO'S WEBSITE — PERSONAL SETTINGS
 // ========================================================
 const HER_NAME = "MY BUBBLES🤏";
-const COUNTDOWN_TITLE = "Counting down to another year and another celebration with you ♡";
+const COUNTDOWN_TITLE = "I hope to continue this year and to start a new one together";
 const SPECIAL_DATE = "2027-12-25T00:00:00+02:00"; // 12:00 AM (Midnight) Egypt Time (UTC+2)
 
 // Personalize these questions with real memories and inside jokes.
@@ -39,7 +39,7 @@ document.getElementById("countdownLabel").textContent = COUNTDOWN_TITLE;
 document.getElementById("openLetter").addEventListener("click", () => {
   const letter = document.getElementById("letterText");
   const isOpen = letter.classList.toggle("show");
-  document.getElementById("openLetter").textContent = isOpen ? "Close your letter" : "دوسيني هنا تاني";
+  document.getElementById("openLetter").textContent = isOpen ? "اقفليني" : "دوسيني هنا تاني";
   document.getElementById("letterTeaser").style.display = isOpen ? "none" : "block";
 });
 
