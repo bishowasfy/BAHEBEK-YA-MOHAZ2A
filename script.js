@@ -2,7 +2,7 @@
 // LOLO'S WEBSITE — PERSONAL SETTINGS
 // ========================================================
 const HER_NAME = "MY BUBBLES🤏";
-const COUNTDOWN_TITLE = "I hope to continue this year and to start another new year with you ";
+const COUNTDOWN_TITLE = "I hope to continue this year and to start another one together ";
 const SPECIAL_DATE = "2027-12-25T00:00:00+02:00"; // 12:00 AM (Midnight) Egypt Time (UTC+2)
 
 // Personalize these questions with real memories and inside jokes.
