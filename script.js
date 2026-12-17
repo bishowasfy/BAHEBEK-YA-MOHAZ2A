@@ -2,7 +2,7 @@
 // LOLO'S WEBSITE — PERSONAL SETTINGS
 // ========================================================
 const HER_NAME = "MY BUBBLES🤏";
-const COUNTDOWN_TITLE = "I hope to continue this year and to start another one together ";
+const COUNTDOWN_TITLE = "Counting down to another year and another celebration with you ♡";
 const SPECIAL_DATE = "2027-12-25T00:00:00+02:00"; // 12:00 AM (Midnight) Egypt Time (UTC+2)
 
 // Personalize these questions with real memories and inside jokes.
@@ -57,14 +57,20 @@ function renderQuestion() {
     button.className = "answer";
     button.textContent = answer;
     button.addEventListener("click", () => {
-      [...answers.children].forEach(b => b.disabled = true);
-      document.getElementById("feedback").textContent =
-        answer === q.correct ? q.message : "8ALATT!!! ETFDLY FAKARY TANYY!! ";
-      document.getElementById("nextQuestion").style.display = "inline-block";
+      if (answer === q.correct) {
+        [...answers.children].forEach(b => b.disabled = true);
+        document.getElementById("feedback").textContent = q.message;
+        document.getElementById("nextQuestion").style.display = "inline-block";
+      } else {
+        button.disabled = true;
+        document.getElementById("feedback").textContent = "8ALATT!!! ETFDLY FAKARY TANYY!! ";
+        document.getElementById("nextQuestion").style.display = "none";
+      }
     });
     answers.appendChild(button);
   });
 }
+
 document.getElementById("nextQuestion").addEventListener("click", () => {
   quizIndex++;
   if (quizIndex >= QUIZ.length) {
